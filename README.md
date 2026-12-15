@@ -1,62 +1,16 @@
-# CareerPath AI
+# React + Vite
 
-A full-stack career guidance and skill assessment platform built with React, Vite, Tailwind CSS, Node.js, Express, MongoDB, and Mongoose.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Features
+Currently, two official plugins are available:
 
-- JWT registration and login
-- Protected student dashboard and profile
-- Technical, soft-skills, and aptitude assessments
-- Server-calculated scores and MongoDB assessment history
-- Transparent career matching and skill-gap analysis
-- Personalized learning roadmaps with saved task progress
-- Protected administrator routes and platform statistics
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Requirements
+## React Compiler
 
-- Node.js 20+
-- MongoDB Community Server or MongoDB Atlas
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Installation
+## Expanding the Oxlint configuration
 
-```bash
-cd careerpath-ai
-npm run install:all
-```
-
-Copy the environment templates:
-
-```bash
-cp backend/.env.example backend/.env
-cp frontend/.env.example frontend/.env
-```
-
-Update `backend/.env` with your MongoDB URI and JWT secret.
-
-## Seed data
-
-```bash
-npm run seed
-```
-
-The seed creates 10 careers, 21 assessment questions, and an administrator account:
-
-- Email: `admin@careerpath.ai`
-- Password: `Admin@123`
-
-## Run locally
-
-Start MongoDB, then run:
-
-```bash
-npm run dev
-npm run frontend
-```
-
-Open `http://localhost:5173`. The API runs at `http://localhost:5000/api`.
-
-## Build
-
-```bash
-npm run build
-```
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
