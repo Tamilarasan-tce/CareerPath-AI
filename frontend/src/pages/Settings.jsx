@@ -1,0 +1,7 @@
+import { useState } from 'react';
+import { ShieldCheck, Bell, Palette } from 'lucide-react';
+
+export default function Settings(){
+ const [notifications,setNotifications]=useState(true);const [compact,setCompact]=useState(false);
+ return <div className="mx-auto max-w-3xl"><div className="mb-6"><p className="text-sm font-semibold text-indigo-600">SETTINGS</p><h1 className="mt-1 text-3xl font-bold">Preferences</h1></div><div className="card divide-y divide-slate-100">{[[ShieldCheck,'Account security','Manage secure sign-in and password protection'],[Bell,'Learning reminders','Receive personalized progress reminders'],[Palette,'Compact dashboard','Use a denser dashboard layout']].map(([Icon,title,text],i)=><div key={title} className="flex items-center justify-between p-5"><div className="flex items-center gap-3"><div className="grid h-10 w-10 place-items-center rounded-xl bg-slate-100 text-slate-600"><Icon size={20}/></div><div><p className="font-semibold">{title}</p><p className="text-sm text-slate-500">{text}</p></div></div>{i===0?<span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">Protected</span>:<button onClick={()=>i===1?setNotifications(!notifications):setCompact(!compact)} className={`h-6 w-11 rounded-full p-1 transition ${(i===1?notifications:compact)?'bg-indigo-600':'bg-slate-300'}`}><span className={`block h-4 w-4 rounded-full bg-white transition ${(i===1?notifications:compact)?'translate-x-5':'translate-x-0'}`}/></button>}</div>)}</div></div>;
+}
