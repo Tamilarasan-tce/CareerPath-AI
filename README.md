@@ -55,6 +55,26 @@ npm run frontend
 
 Open `http://localhost:5173`. The API runs at `http://localhost:5000/api`.
 
+## Deployment
+
+Deploy `frontend/` as a Vite project (for example, on Vercel) and set:
+
+- `VITE_API_URL=https://<your-backend-host>/api`
+
+Deploy `backend/` as a Node web service (for example, on Render) with:
+
+- Build command: `npm install`
+- Start command: `npm start`
+- `MONGODB_URI`: your MongoDB Atlas connection string
+- `JWT_SECRET`: a long, unique secret
+- `JWT_EXPIRES_IN=7d`
+- `CLIENT_URL`: the exact deployed frontend origin, without a trailing slash
+- `NODE_ENV=production`
+
+The backend health check is `/api/health`. A healthy deployment must return
+`"database":"connected"`. If it reports `disconnected`, verify the Atlas URI and
+Atlas network access configuration before testing signup or login.
+
 ## Build
 
 ```bash

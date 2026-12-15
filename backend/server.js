@@ -8,15 +8,30 @@ const { notFound, errorHandler } = require('./middleware/error');
 
 const app = express();
 app.use(helmet({ crossOriginResourcePolicy:false }));
+const configuredOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map(origin => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
 const allowedOrigins = new Set([
-  process.env.CLIENT_URL || 'http://localhost:5173',
+  ...configuredOrigins,
   ...(process.env.NODE_ENV !== 'production' ? ['http://localhost:5173', 'http://127.0.0.1:5173'] : [])
 ]);
-app.use(cors({ origin:(origin, callback) => callback(null, !origin || allowedOrigins.has(origin)), credentials:true }));
+app.use(cors({
+  origin:(origin, callback) => {
+    if (!origin || allowedOrigins.has(origin)) return callback(null, true);
+    const error = new Error(`Origin ${origin} is not allowed by CORS. Configure CLIENT_URL on the backend.`);
+    error.status = 403;
+    callback(error);
+  },
+  credentials:true
+}));
 app.use(express.json({ limit:'1mb' }));
 app.use(morgan('dev'));
 
-app.get('/api/health', (req, res) => res.json({ status:'ok', database:mongoose.connection.readyState === 1?'connected':'disconnected' }));
+app.get('/api/health', (req, res) => {
+  const connected = mongoose.connection.readyState === 1;
+  res.status(connected ? 200 : 503).json({ status:connected ? 'ok' : 'unavailable', database:connected ? 'connected' : 'disconnected' });
+});
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/users', require('./routes/users'));
 app.use('/api/assessments', require('./routes/assessments'));
@@ -31,11 +46,13 @@ app.use(errorHandler);
 const PORT = process.env.PORT || 5000;
 async function start() {
   try {
-    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/careerpath_ai');
+    const mongoUri = process.env.MONGODB_URI || (process.env.NODE_ENV === 'production' ? '' : 'mongodb://127.0.0.1:27017/careerpath_ai');
+    if (!mongoUri) throw new Error('MONGODB_URI must be configured before starting in production');
+    await mongoose.connect(mongoUri);
     app.listen(PORT, () => console.log(`CareerPath AI backend running on http://localhost:${PORT}`));
   } catch (error) {
     console.error('MongoDB connection failed:', error.message);
-    app.listen(PORT, () => console.log(`Backend started without database on http://localhost:${PORT}`));
+    process.exit(1);
   }
 }
 start();
